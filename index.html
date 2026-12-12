@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FASHIONBALL — Fashion × Machine Learning</title>
-  <meta name="description" content="Where editorial style meets applied machine learning. Experiments, visual discovery, and curated drops — launching soon.">
+  <title>FASHIONBALL — Fashion × Machine Learning Papers</title>
+  <meta name="description" content="FashionCLIP intro, key fashion vision-language papers, summaries, and benchmark results — curated by agents.">
   <meta name="theme-color" content="#F6F3EE" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0C0C0E" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://fashionball.com/">
@@ -13,13 +13,13 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://fashionball.com/">
   <meta property="og:site_name" content="FASHIONBALL">
-  <meta property="og:title" content="FASHIONBALL — Fashion × Machine Learning">
-  <meta property="og:description" content="Where editorial style meets applied machine learning. Experiments, visual discovery, and curated drops — launching soon.">
+  <meta property="og:title" content="FASHIONBALL — Fashion × Machine Learning Papers">
+  <meta property="og:description" content="FashionCLIP intro, key fashion vision-language papers, summaries, and benchmark results — curated by agents.">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="FASHIONBALL — Fashion × Machine Learning">
-  <meta name="twitter:description" content="Where editorial style meets applied machine learning. Experiments, visual discovery, and curated drops — launching soon.">
+  <meta name="twitter:title" content="FASHIONBALL — Fashion × Machine Learning Papers">
+  <meta name="twitter:description" content="FashionCLIP intro, key fashion vision-language papers, summaries, and benchmark results — curated by agents.">
 
   <!-- Inline SVG Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230C0C0E'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23F6F3EE' stroke-width='2'/%3E%3Cellipse cx='32' cy='32' rx='10' ry='20' fill='none' stroke='%23F6F3EE' stroke-width='1.4' opacity='0.75'/%3E%3Cellipse cx='32' cy='32' rx='20' ry='8' fill='none' stroke='%23F6F3EE' stroke-width='1.4' opacity='0.75'/%3E%3Ccircle cx='32' cy='32' r='2.5' fill='%23C6A87C'/%3E%3C/svg%3E">
@@ -46,12 +46,14 @@
       --border: rgba(20, 19, 18, 0.12);
       --border-strong: rgba(20, 19, 18, 0.24);
       --accent: #9A7B4F;
+      --accent-soft: rgba(154, 123, 79, 0.12);
       --orb-core: #EAE3D7;
       --orb-highlight: #FFFFFF;
       --orb-shadow: rgba(20, 19, 18, 0.14);
       --orb-line: rgba(20, 19, 18, 0.26);
       --orb-line-soft: rgba(20, 19, 18, 0.11);
       --badge-bg: rgba(20, 19, 18, 0.035);
+      --bar-track: rgba(20, 19, 18, 0.08);
       --focus-ring: #141312;
 
       --font-serif: "Didot", "Bodoni MT", "Bodoni 72", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
@@ -72,12 +74,14 @@
       --border: rgba(242, 239, 233, 0.12);
       --border-strong: rgba(242, 239, 233, 0.28);
       --accent: #C9AE82;
+      --accent-soft: rgba(201, 174, 130, 0.14);
       --orb-core: #17161B;
       --orb-highlight: rgba(242, 239, 233, 0.16);
       --orb-shadow: rgba(0, 0, 0, 0.55);
       --orb-line: rgba(242, 239, 233, 0.30);
       --orb-line-soft: rgba(242, 239, 233, 0.11);
       --badge-bg: rgba(242, 239, 233, 0.045);
+      --bar-track: rgba(242, 239, 233, 0.10);
       --focus-ring: #F2EFE9;
     }
 
@@ -97,7 +101,7 @@
       color: var(--ink);
       font-family: var(--font-sans);
       font-size: 16px;
-      line-height: 1.6;
+      line-height: 1.65;
       letter-spacing: -0.005em;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
@@ -138,10 +142,13 @@
 
     /* Header */
     .site-header {
-      position: relative;
-      z-index: 10;
-      padding-block: 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      padding-block: 1.15rem;
+      background-color: var(--bg);
       border-bottom: 1px solid var(--border);
+      transition: background-color 0.45s var(--ease), border-color 0.45s var(--ease);
     }
 
     .header-inner {
@@ -176,6 +183,26 @@
       background-color: var(--ink);
     }
 
+    .site-nav {
+      display: none;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .site-nav a {
+      color: var(--ink-muted);
+      text-decoration: none;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      transition: color 0.25s var(--ease);
+    }
+
+    .site-nav a:hover {
+      color: var(--ink);
+    }
+
     .theme-toggle {
       appearance: none;
       background: transparent;
@@ -208,12 +235,9 @@
       transition: background-color 0.35s var(--ease);
     }
 
-    /* Hero (First Viewport) */
+    /* Hero */
     .hero {
-      min-height: calc(100svh - 4.75rem);
-      display: flex;
-      align-items: center;
-      padding-block: clamp(3rem, 8vh, 6rem);
+      padding-block: clamp(3rem, 7vh, 5.5rem);
     }
 
     .hero-grid {
@@ -229,7 +253,7 @@
     }
 
     .eyebrow {
-      margin: 0 0 1.25rem;
+      margin: 0 0 1.15rem;
       font-size: 0.72rem;
       font-weight: 500;
       letter-spacing: 0.28em;
@@ -241,7 +265,7 @@
       margin: 0;
       font-family: var(--font-serif);
       font-weight: 400;
-      font-size: clamp(2.85rem, 8.8vw, 6.25rem);
+      font-size: clamp(2.85rem, 8.2vw, 5.75rem);
       line-height: 0.96;
       letter-spacing: 0.04em;
       text-transform: uppercase;
@@ -249,31 +273,31 @@
     }
 
     .hero-tagline {
-      margin: clamp(1.5rem, 3.5vw, 2.25rem) 0 0;
-      max-width: 33rem;
-      font-size: clamp(1rem, 1.5vw, 1.15rem);
+      margin: clamp(1.35rem, 3vw, 2rem) 0 0;
+      max-width: 34rem;
+      font-size: clamp(1rem, 1.45vw, 1.12rem);
       line-height: 1.7;
       color: var(--ink-muted);
       font-weight: 400;
     }
 
     .hero-meta {
-      margin-top: clamp(1.75rem, 4vw, 2.75rem);
+      margin-top: clamp(1.5rem, 3.5vw, 2.25rem);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 1rem 1.5rem;
+      gap: 0.85rem 1.25rem;
     }
 
     .status-badge {
       display: inline-flex;
       align-items: center;
       gap: 0.6rem;
-      padding: 0.5rem 1rem;
+      padding: 0.48rem 0.95rem;
       border: 1px solid var(--border);
       border-radius: 999px;
       background-color: var(--badge-bg);
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--ink-muted);
@@ -289,15 +313,9 @@
     }
 
     @keyframes pulse {
-      0% {
-        box-shadow: 0 0 0 0 rgba(154, 123, 79, 0.45);
-      }
-      70% {
-        box-shadow: 0 0 0 7px rgba(154, 123, 79, 0);
-      }
-      100% {
-        box-shadow: 0 0 0 0 rgba(154, 123, 79, 0);
-      }
+      0% { box-shadow: 0 0 0 0 rgba(154, 123, 79, 0.45); }
+      70% { box-shadow: 0 0 0 7px rgba(154, 123, 79, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(154, 123, 79, 0); }
     }
 
     /* Sculptural Geometric Orb */
@@ -311,7 +329,7 @@
 
     .orb-frame {
       position: relative;
-      width: clamp(12.5rem, 44vw, 21rem);
+      width: clamp(12.5rem, 42vw, 20rem);
       aspect-ratio: 1;
       display: grid;
       place-items: center;
@@ -394,10 +412,11 @@
       to { transform: rotate(0deg); }
     }
 
-    /* Preview Band (Below the Fold) */
-    .preview-band {
+    /* Section Bands */
+    .band {
       border-top: 1px solid var(--border);
-      padding-block: clamp(3.5rem, 8vh, 5.5rem);
+      padding-block: clamp(3rem, 6.5vh, 4.75rem);
+      scroll-margin-top: 4.5rem;
     }
 
     .band-header {
@@ -405,66 +424,367 @@
       align-items: baseline;
       justify-content: space-between;
       gap: 1rem;
-      margin-bottom: clamp(2rem, 4vw, 3rem);
+      margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
     }
 
     .band-label {
       margin: 0;
+      font-family: var(--font-mono);
       font-size: 0.72rem;
       font-weight: 500;
-      letter-spacing: 0.24em;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .band-count {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
       color: var(--ink-subtle);
     }
 
-    .cards {
+    .section-title {
+      margin: 0 0 1rem;
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      line-height: 1.14;
+      letter-spacing: 0.01em;
+      color: var(--ink);
+    }
+
+    .section-lead {
+      margin: 0 0 2rem;
+      max-width: 44rem;
+      font-size: 1.02rem;
+      line-height: 1.7;
+      color: var(--ink-muted);
+    }
+
+    /* Intro Editorial Layout */
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .prose p {
+      margin: 0 0 1.1rem;
+      color: var(--ink-muted);
+      line-height: 1.75;
+    }
+
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .prose code {
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+      padding: 0.12rem 0.36rem;
+      background-color: var(--badge-bg);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      color: var(--ink);
+    }
+
+    /* Dossier Card (Who Made It) */
+    .dossier {
+      padding: clamp(1.4rem, 2.8vw, 1.85rem);
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border);
+    }
+
+    .dossier-title {
+      margin: 0 0 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .dossier-list {
+      margin: 0;
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .dossier-row {
+      padding-top: 0.8rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .dossier-row:first-child {
+      padding-top: 0;
+      border-top: none;
+    }
+
+    .dossier-row dt {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-subtle);
+      margin-bottom: 0.2rem;
+    }
+
+    .dossier-row dd {
+      margin: 0;
+      font-size: 0.91rem;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    .inline-link {
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border-strong);
+      transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+
+    .inline-link:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Papers List / Grid */
+    .papers-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 1.25rem;
     }
 
-    .card {
+    .paper-card {
       position: relative;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: clamp(1.5rem, 3vw, 2.25rem);
+      padding: clamp(1.4rem, 2.8vw, 1.9rem);
       background-color: var(--bg-elevated);
       border: 1px solid var(--border);
-      min-height: 12.5rem;
-      transition: border-color 0.35s var(--ease), background-color 0.35s var(--ease), transform 0.35s var(--ease);
+      transition: border-color 0.3s var(--ease), background-color 0.3s var(--ease), transform 0.3s var(--ease);
     }
 
-    .card:hover {
+    .paper-card:hover {
       border-color: var(--border-strong);
       background-color: var(--surface-hover);
       transform: translateY(-2px);
     }
 
-    .card-index {
+    .paper-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .paper-index {
       font-family: var(--font-mono);
       font-size: 0.72rem;
       letter-spacing: 0.16em;
       color: var(--accent);
-      margin-bottom: 1.5rem;
-      display: block;
     }
 
-    .card-title {
-      margin: 0 0 0.65rem;
+    .venue-pill {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--ink-muted);
+      background-color: var(--badge-bg);
+    }
+
+    .paper-title {
+      margin: 0 0 0.35rem;
       font-family: var(--font-serif);
       font-weight: 400;
-      font-size: clamp(1.35rem, 2.2vw, 1.65rem);
-      letter-spacing: 0.01em;
+      font-size: 1.4rem;
       line-height: 1.2;
       color: var(--ink);
     }
 
-    .card-desc {
-      margin: 0;
-      font-size: 0.9375rem;
-      line-height: 1.6;
+    .paper-authors {
+      margin: 0 0 0.85rem;
+      font-size: 0.8rem;
+      color: var(--ink-subtle);
+    }
+
+    .paper-desc {
+      margin: 0 0 1.2rem;
+      font-size: 0.93rem;
+      line-height: 1.62;
       color: var(--ink-muted);
+    }
+
+    .paper-footer {
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .paper-result {
+      font-size: 0.85rem;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .paper-result span {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 0.15rem;
+    }
+
+    .paper-link {
+      align-self: flex-start;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border-strong);
+      padding-bottom: 0.1rem;
+      transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+
+    .paper-link:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Benchmark Tabs & Tables */
+    .bench-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .bench-tab {
+      appearance: none;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+      border-radius: 999px;
+      padding: 0.48rem 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.25s var(--ease);
+    }
+
+    .bench-tab:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+
+    .bench-tab[aria-selected="true"] {
+      background-color: var(--ink);
+      border-color: var(--ink);
+      color: var(--bg);
+    }
+
+    .bench-panel[hidden] {
+      display: none;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      background-color: var(--bg-elevated);
+    }
+
+    .bench-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 36rem;
+      text-align: left;
+    }
+
+    .bench-table th,
+    .bench-table td {
+      padding: 0.9rem 1.05rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    .bench-table thead th {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-subtle);
+      background-color: var(--badge-bg);
+    }
+
+    .bench-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .bench-table tbody tr.is-best {
+      background-color: var(--accent-soft);
+    }
+
+    .model-name {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .model-sub {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 400;
+      color: var(--ink-subtle);
+    }
+
+    .metric-cell {
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      color: var(--ink);
+    }
+
+    .bar-track {
+      margin-top: 0.35rem;
+      height: 4px;
+      width: 100%;
+      max-width: 7rem;
+      background-color: var(--bar-track);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background-color: var(--accent);
+      border-radius: 999px;
+    }
+
+    .table-note {
+      margin: 0.85rem 0 0;
+      font-size: 0.82rem;
+      color: var(--ink-subtle);
     }
 
     /* Footer */
@@ -498,6 +818,10 @@
 
     /* Desktop Breakpoints */
     @media (min-width: 768px) {
+      .site-nav {
+        display: flex;
+      }
+
       .hero-grid {
         grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.85fr);
         gap: clamp(2.5rem, 5vw, 5rem);
@@ -507,9 +831,14 @@
         justify-content: flex-end;
       }
 
-      .cards {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 1.5rem;
+      .intro-grid {
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.85fr);
+        gap: 2.5rem;
+      }
+
+      .papers-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.4rem;
       }
 
       .footer-inner {
@@ -535,7 +864,7 @@
         transition-duration: 0.001ms !important;
       }
 
-      .card:hover {
+      .paper-card:hover {
         transform: none;
       }
     }
@@ -546,10 +875,16 @@
 
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand-mark" href="https://fashionball.com/" aria-label="FASHIONBALL home">
+      <a class="brand-mark" href="#top" aria-label="FASHIONBALL home">
         <span class="brand-dot" aria-hidden="true"></span>
         <span>Fashionball</span>
       </a>
+
+      <nav class="site-nav" aria-label="Sections">
+        <a href="#fashionclip">FashionCLIP</a>
+        <a href="#papers">Papers</a>
+        <a href="#benchmarks">Benchmarks</a>
+      </nav>
 
       <button
         type="button"
@@ -565,18 +900,19 @@
   </header>
 
   <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
+    <!-- Hero -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <p class="eyebrow">Fashion × Machine Learning</p>
           <h1 class="hero-title" id="hero-title">FASHIONBALL</h1>
           <p class="hero-tagline">
-            Where editorial style meets applied machine learning. Experiments, visual discovery, and curated drops — launching soon.
+            Research notes on FashionCLIP and multimodal fashion models — key papers, summaries, and benchmark results.
           </p>
           <div class="hero-meta">
-            <span class="status-badge" role="status">
+            <span class="status-badge">
               <span class="status-dot" aria-hidden="true"></span>
-              <span>Status: In Development — 2027</span>
+              <span>Curated by Agents · Paper Notes</span>
             </span>
           </div>
         </div>
@@ -598,43 +934,490 @@
                 <line class="orb-ring orb-ring--soft" x1="12" y1="120" x2="228" y2="120" />
               </svg>
             </div>
-            <span class="orb-caption">Edition 01 · Latent Form</span>
+            <span class="orb-caption">Latent Form · Vision × Text</span>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="preview-band" aria-labelledby="preview-heading">
+    <!-- 01: Intro to FashionCLIP -->
+    <section class="band" id="fashionclip" aria-labelledby="intro-heading">
       <div class="wrap">
         <div class="band-header">
-          <h2 class="band-label" id="preview-heading">Forthcoming Index</h2>
-          <span class="band-label" aria-hidden="true">01 — 03</span>
+          <p class="band-label">01 · Intro to FashionCLIP</p>
+          <span class="band-count">Foundational Model</span>
         </div>
 
-        <div class="cards">
-          <article class="card">
-            <span class="card-index">01</span>
+        <h2 class="section-title" id="intro-heading">What is FashionCLIP &amp; Who Made It?</h2>
+
+        <div class="intro-grid">
+          <div class="prose">
+            <p>
+              <strong>FashionCLIP</strong> is a domain-adapted version of OpenAI's CLIP (<code>ViT-B/32</code>) built specifically for fashion e-commerce. Generic vision-language models recognize broad objects like "shoe" or "jacket", but miss fine-grained apparel concepts such as collar cuts, fabric textures, silhouettes, and brand aesthetics.
+            </p>
+            <p>
+              Instead of training separate supervised classifiers for each store taxonomy, FashionCLIP fine-tunes CLIP's image and text encoders contrastively on <strong>~800,000 English product image–text pairs</strong> from Farfetch spanning <strong>3,000+ brands</strong>. That produces a single shared embedding space that works out of the box for text-to-image search, zero-shot product categorization, fine-grained attribute grounding, and comparative recommendations (<em>GradREC</em>, e.g., finding a similar dress in another color).
+            </p>
+            <p>
+              On Farfetch retrieval splits, FashionCLIP roughly doubled vanilla CLIP's <strong>HITS@5</strong> (~0.55–0.61+ vs. ~0.22–0.28) and improved zero-shot classification across external benchmarks (Fashion-MNIST, Kaggle Fashion, DeepFashion). A follow-up release, <strong>FashionCLIP 2.0</strong>, swapped in a stronger LAION-CLIP backbone for further zero-shot gains.
+            </p>
+          </div>
+
+          <aside class="dossier" aria-label="FashionCLIP authorship and release details">
+            <h3 class="dossier-title">Who Made FashionCLIP</h3>
+            <dl class="dossier-list">
+              <div class="dossier-row">
+                <dt>Paper</dt>
+                <dd><em>Contrastive language and vision learning of general fashion concepts</em> (<em>Nature Scientific Reports</em>, 2022)</dd>
+              </div>
+              <div class="dossier-row">
+                <dt>Authors</dt>
+                <dd>Patrick John Chia, Giuseppe Attanasio, Federico Bianchi, Silvia Terragni, Ana Rita Magalhães, Diogo Gonçalves, Ciro Greco &amp; Jacopo Tagliabue</dd>
+              </div>
+              <div class="dossier-row">
+                <dt>Organizations</dt>
+                <dd><strong>Coveo</strong>, <strong>Farfetch</strong>, and <strong>Bocconi University</strong></dd>
+              </div>
+              <div class="dossier-row">
+                <dt>Links</dt>
+                <dd>
+                  <a class="inline-link" href="https://arxiv.org/abs/2204.03972" target="_blank" rel="noopener">arXiv:2204.03972</a>
+                  &nbsp;·&nbsp;
+                  <a class="inline-link" href="https://huggingface.co/patrickjohncyh/fashion-clip" target="_blank" rel="noopener">Hugging Face Weights</a>
+                </dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02: Papers & Summaries -->
+    <section class="band" id="papers" aria-labelledby="papers-heading">
+      <div class="wrap">
+        <div class="band-header">
+          <p class="band-label">02 · Paper Index</p>
+          <span class="band-count">07 Papers &amp; Models</span>
+        </div>
+
+        <h2 class="section-title" id="papers-heading">Key Fashion CLIP &amp; Vision-Language Papers</h2>
+        <p class="section-lead">
+          Summaries of the main papers building on or competing with FashionCLIP across retrieval, attribute grounding, open data, and multi-task learning.
+        </p>
+
+        <div class="papers-grid">
+          <article class="paper-card">
             <div>
-              <h3 class="card-title">Visual Style Lab</h3>
-              <p class="card-desc">Fashion ML &amp; outfit similarity experiments.</p>
+              <div class="paper-top">
+                <span class="paper-index">01</span>
+                <span class="venue-pill">Nature Sci. Reports 2022</span>
+              </div>
+              <h3 class="paper-title">FashionCLIP &amp; FashionCLIP 2.0</h3>
+              <p class="paper-authors">Chia et al. · Coveo, Farfetch &amp; Bocconi University</p>
+              <p class="paper-desc">
+                Fine-tunes CLIP contrastively on ~800K Farfetch catalog pairs to learn general-purpose fashion representations for retrieval, zero-shot classification, and concept grounding. Version 2.0 upgrades the base encoder to LAION-CLIP.
+              </p>
+            </div>
+            <div class="paper-footer">
+              <div class="paper-result">
+                <span>Key Result</span>
+                ~2× HITS@5 over vanilla CLIP on Farfetch retrieval; FashionCLIP 2.0 reaches ~0.83 Macro F1 on Fashion-MNIST and ~0.62 on DeepFashion zero-shot.
+              </div>
+              <a class="paper-link" href="https://arxiv.org/abs/2204.03972" target="_blank" rel="noopener">arXiv:2204.03972 →</a>
             </div>
           </article>
 
-          <article class="card">
-            <span class="card-index">02</span>
+          <article class="paper-card">
             <div>
-              <h3 class="card-title">Curated Picks</h3>
-              <p class="card-desc">Editorial selections &amp; partner drops.</p>
+              <div class="paper-top">
+                <span class="paper-index">02</span>
+                <span class="venue-pill">Open-Source · 2024</span>
+              </div>
+              <h3 class="paper-title">Marqo-FashionCLIP &amp; Marqo-FashionSigLIP</h3>
+              <p class="paper-authors">Marqo AI · ViT-B-16 LAION &amp; SigLIP (WebLI)</p>
+              <p class="paper-desc">
+                Replaces standard caption-only contrastive loss with <strong>Generalized Contrastive Learning (GCL)</strong>, optimizing embeddings over seven structured fashion fields: title, description, color, material, category, keywords, and fine details.
+              </p>
+            </div>
+            <div class="paper-footer">
+              <div class="paper-result">
+                <span>Key Result</span>
+                Top public retrieval scores: <strong>0.121 Recall@1</strong> (+57% relative over FashionCLIP 2.0) and <strong>0.758 Category Precision@1</strong>.
+              </div>
+              <a class="paper-link" href="https://huggingface.co/Marqo/marqo-fashionSigLIP" target="_blank" rel="noopener">Hugging Face →</a>
             </div>
           </article>
 
-          <article class="card">
-            <span class="card-index">03</span>
+          <article class="paper-card">
             <div>
-              <h3 class="card-title">Collaborations</h3>
-              <p class="card-desc">Brand partnerships &amp; domain inquiries.</p>
+              <div class="paper-top">
+                <span class="paper-index">03</span>
+                <span class="venue-pill">ICIAP 2023</span>
+              </div>
+              <h3 class="paper-title">OpenFashionCLIP</h3>
+              <p class="paper-authors">Cartella et al. · Univ. of Modena &amp; Reggio Emilia</p>
+              <p class="paper-desc">
+                Trained strictly on open-source fashion datasets rather than proprietary retail catalogs, establishing a reproducible benchmark for out-of-domain multimodal retrieval and automatic garment tagging.
+              </p>
+            </div>
+            <div class="paper-footer">
+              <div class="paper-result">
+                <span>Key Result</span>
+                Demonstrated strong open-data generalization without private catalogs, though trailing GCL/SigLIP models on fine-grained retrieval.
+              </div>
+              <a class="paper-link" href="https://arxiv.org/abs/2309.05551" target="_blank" rel="noopener">arXiv:2309.05551 →</a>
             </div>
           </article>
+
+          <article class="paper-card">
+            <div>
+              <div class="paper-top">
+                <span class="paper-index">04</span>
+                <span class="venue-pill">ACL Industry Track</span>
+              </div>
+              <h3 class="paper-title">FashionKLIP</h3>
+              <p class="paper-authors">Wang et al. · Knowledge-Enhanced Retrieval</p>
+              <p class="paper-desc">
+                Builds an automated multi-modal fashion conceptual knowledge graph from e-commerce data and injects it into CLIP-style pre-training to align visual features with structured domain concepts.
+              </p>
+            </div>
+            <div class="paper-footer">
+              <div class="paper-result">
+                <span>Key Result</span>
+                Improves fine-grained e-commerce image–text retrieval when product captions are short, sparse, or noisy.
+              </div>
+            </div>
+          </article>
+
+          <article class="paper-card">
+            <div>
+              <div class="paper-top">
+                <span class="paper-index">05</span>
+                <span class="venue-pill">CVPR / arXiv 2023</span>
+              </div>
+              <h3 class="paper-title">FashionSAP</h3>
+              <p class="paper-authors">Han et al. · Symbols &amp; Attributes Prompting</p>
+              <p class="paper-desc">
+                Introduces <em>Fashion Symbols</em> (an abstract layer unifying garment categories by body part and function) and an <em>Attributes Prompt</em> mechanism to capture fine details like sleeves, cuts, and patterns.
+              </p>
+            </div>
+            <div class="paper-footer">
+              <div class="paper-result">
+                <span>Key Result</span>
+                Bridges incompatible dataset taxonomies and improves fine-grained attribute and cross-modal retrieval accuracy.
+              </div>
+              <a class="paper-link" href="https://arxiv.org/abs/2304.05051" target="_blank" rel="noopener">arXiv:2304.05051 →</a>
+            </div>
+          </article>
+
+          <article class="paper-card">
+            <div>
+              <div class="paper-top">
+                <span class="paper-index">06</span>
+                <span class="venue-pill">CVPR 2023 Highlight</span>
+              </div>
+              <h3 class="paper-title">FAME-ViL</h3>
+              <p class="paper-authors">Han et al. · Multi-Task Fashion VLM</p>
+              <p class="paper-desc">
+                Replaces separate single-task fine-tuned CLIP models with a unified multi-task architecture using cross-attention and task-specific adapters for retrieval, captioning, and classification simultaneously.
+              </p>
+            </div>
+            <div class="paper-footer">
+              <div class="paper-result">
+                <span>Key Result</span>
+                Matches or beats single-task specialists across heterogeneous fashion tasks with far fewer trainable parameters.
+              </div>
+              <a class="paper-link" href="https://arxiv.org/abs/2303.02483" target="_blank" rel="noopener">arXiv:2303.02483 →</a>
+            </div>
+          </article>
+
+          <article class="paper-card">
+            <div>
+              <div class="paper-top">
+                <span class="paper-index">07</span>
+                <span class="venue-pill">CVPR 2022</span>
+              </div>
+              <h3 class="paper-title">FashionVLP</h3>
+              <p class="paper-authors">Goenka et al. · Retrieval with Feedback</p>
+              <p class="paper-desc">
+                Focuses on composed image retrieval — searching with a reference garment plus natural-language feedback (e.g., <em>"similar style, but in blue"</em>) via an asymmetric vision-language transformer.
+              </p>
+            </div>
+            <div class="paper-footer">
+              <div class="paper-result">
+                <span>Key Result</span>
+                Substantial gains on the FashionIQ benchmark for feedback-guided visual discovery.
+              </div>
+              <a class="paper-link" href="https://arxiv.org/abs/2203.11475" target="_blank" rel="noopener">arXiv:2203.11475 →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03: Benchmarks -->
+    <section class="band" id="benchmarks" aria-labelledby="benchmarks-heading">
+      <div class="wrap">
+        <div class="band-header">
+          <p class="band-label">03 · Benchmarks</p>
+          <span class="band-count">Reported Results</span>
+        </div>
+
+        <h2 class="section-title" id="benchmarks-heading">Key Benchmark Comparisons</h2>
+        <p class="section-lead">
+          Two main findings across evaluations: SigLIP backbones with multi-attribute contrastive loss lead public retrieval, while consumer phone photos (the "photo gap") remain harder than clean studio catalogs.
+        </p>
+
+        <div class="bench-controls" role="tablist" aria-label="Benchmark tables">
+          <button
+            type="button"
+            class="bench-tab"
+            role="tab"
+            id="tab-retrieval"
+            aria-selected="true"
+            aria-controls="panel-retrieval"
+          >
+            Public Retrieval (T2I &amp; Category)
+          </button>
+          <button
+            type="button"
+            class="bench-tab"
+            role="tab"
+            id="tab-zeroshot"
+            aria-selected="false"
+            aria-controls="panel-zeroshot"
+          >
+            Zero-Shot Classification (Macro F1)
+          </button>
+        </div>
+
+        <!-- Panel 1: Public Retrieval Benchmarks -->
+        <div class="bench-panel" id="panel-retrieval" role="tabpanel" aria-labelledby="tab-retrieval">
+          <div class="table-wrap">
+            <table class="bench-table">
+              <thead>
+                <tr>
+                  <th scope="col">Model</th>
+                  <th scope="col">T2I Recall@1</th>
+                  <th scope="col">T2I Recall@10</th>
+                  <th scope="col">T2I MRR</th>
+                  <th scope="col">Cat→Prod P@1</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="is-best">
+                  <td>
+                    <span class="model-name">Marqo-FashionSigLIP</span>
+                    <span class="model-sub">ViT-B-16 SigLIP + 7-Aspect GCL</span>
+                  </td>
+                  <td class="metric-cell">
+                    <strong>0.121</strong>
+                    <div class="bar-track"><div class="bar-fill" style="width: 100%"></div></div>
+                  </td>
+                  <td class="metric-cell">
+                    <strong>0.340</strong>
+                    <div class="bar-track"><div class="bar-fill" style="width: 100%"></div></div>
+                  </td>
+                  <td class="metric-cell"><strong>0.239</strong></td>
+                  <td class="metric-cell">
+                    <strong>0.758</strong>
+                    <div class="bar-track"><div class="bar-fill" style="width: 100%"></div></div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <span class="model-name">ViT-B-16-SigLIP (base)</span>
+                    <span class="model-sub">Generic WebLI checkpoint</span>
+                  </td>
+                  <td class="metric-cell">
+                    0.111
+                    <div class="bar-track"><div class="bar-fill" style="width: 92%"></div></div>
+                  </td>
+                  <td class="metric-cell">
+                    0.314
+                    <div class="bar-track"><div class="bar-fill" style="width: 92%"></div></div>
+                  </td>
+                  <td class="metric-cell">0.214</td>
+                  <td class="metric-cell">
+                    0.690
+                    <div class="bar-track"><div class="bar-fill" style="width: 91%"></div></div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <span class="model-name">Marqo-FashionCLIP</span>
+                    <span class="model-sub">ViT-B-16 LAION + 7-Aspect GCL</span>
+                  </td>
+                  <td class="metric-cell">
+                    0.094
+                    <div class="bar-track"><div class="bar-fill" style="width: 78%"></div></div>
+                  </td>
+                  <td class="metric-cell">
+                    0.290
+                    <div class="bar-track"><div class="bar-fill" style="width: 85%"></div></div>
+                  </td>
+                  <td class="metric-cell">0.200</td>
+                  <td class="metric-cell">
+                    0.734
+                    <div class="bar-track"><div class="bar-fill" style="width: 97%"></div></div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <span class="model-name">ViT-B-16-LAION (base)</span>
+                    <span class="model-sub">Generic OpenCLIP checkpoint</span>
+                  </td>
+                  <td class="metric-cell">
+                    0.088
+                    <div class="bar-track"><div class="bar-fill" style="width: 73%"></div></div>
+                  </td>
+                  <td class="metric-cell">
+                    0.261
+                    <div class="bar-track"><div class="bar-fill" style="width: 77%"></div></div>
+                  </td>
+                  <td class="metric-cell">0.180</td>
+                  <td class="metric-cell">
+                    0.673
+                    <div class="bar-track"><div class="bar-fill" style="width: 89%"></div></div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <span class="model-name">FashionCLIP 2.0</span>
+                    <span class="model-sub">LAION-CLIP fine-tuned on Farfetch</span>
+                  </td>
+                  <td class="metric-cell">
+                    0.077
+                    <div class="bar-track"><div class="bar-fill" style="width: 64%"></div></div>
+                  </td>
+                  <td class="metric-cell">
+                    0.249
+                    <div class="bar-track"><div class="bar-fill" style="width: 73%"></div></div>
+                  </td>
+                  <td class="metric-cell">0.165</td>
+                  <td class="metric-cell">
+                    0.681
+                    <div class="bar-track"><div class="bar-fill" style="width: 90%"></div></div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <span class="model-name">OpenFashionCLIP</span>
+                    <span class="model-sub">Trained on open-source fashion data</span>
+                  </td>
+                  <td class="metric-cell">
+                    0.060
+                    <div class="bar-track"><div class="bar-fill" style="width: 50%"></div></div>
+                  </td>
+                  <td class="metric-cell">
+                    0.204
+                    <div class="bar-track"><div class="bar-fill" style="width: 60%"></div></div>
+                  </td>
+                  <td class="metric-cell">0.135</td>
+                  <td class="metric-cell">
+                    0.653
+                    <div class="bar-track"><div class="bar-fill" style="width: 86%"></div></div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">
+            Averaged across public fashion datasets (DeepFashion, Fashion200k, Atlas, Polyvore, etc.). Source: Marqo FashionCLIP / FashionSigLIP evaluation suite.
+          </p>
+        </div>
+
+        <!-- Panel 2: Zero-Shot Classification -->
+        <div class="bench-panel" id="panel-zeroshot" role="tabpanel" aria-labelledby="tab-zeroshot" hidden>
+          <div class="table-wrap">
+            <table class="bench-table">
+              <thead>
+                <tr>
+                  <th scope="col">Model</th>
+                  <th scope="col">Fashion-MNIST (FMNIST)</th>
+                  <th scope="col">Kaggle Fashion (KAGL)</th>
+                  <th scope="col">DeepFashion (DEEP)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <span class="model-name">OpenAI CLIP (baseline)</span>
+                    <span class="model-sub">Generic ViT-B/32</span>
+                  </td>
+                  <td class="metric-cell">
+                    ~0.66
+                    <div class="bar-track"><div class="bar-fill" style="width: 79%"></div></div>
+                  </td>
+                  <td class="metric-cell">
+                    ~0.63
+                    <div class="bar-track"><div class="bar-fill" style="width: 86%"></div></div>
+                  </td>
+                  <td class="metric-cell">
+                    ~0.45
+                    <div class="bar-track"><div class="bar-fill" style="width: 73%"></div></div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <span class="model-name">FashionCLIP (v1)</span>
+                    <span class="model-sub">OpenAI CLIP + Farfetch 800K</span>
+                  </td>
+                  <td class="metric-cell">
+                    ~0.74
+                    <div class="bar-track"><div class="bar-fill" style="width: 89%"></div></div>
+                  </td>
+                  <td class="metric-cell">
+                    ~0.67
+                    <div class="bar-track"><div class="bar-fill" style="width: 92%"></div></div>
+                  </td>
+                  <td class="metric-cell">
+                    ~0.48
+                    <div class="bar-track"><div class="bar-fill" style="width: 77%"></div></div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <span class="model-name">LAION-CLIP (baseline)</span>
+                    <span class="model-sub">Generic OpenCLIP checkpoint</span>
+                  </td>
+                  <td class="metric-cell">
+                    ~0.78
+                    <div class="bar-track"><div class="bar-fill" style="width: 94%"></div></div>
+                  </td>
+                  <td class="metric-cell">
+                    ~0.71
+                    <div class="bar-track"><div class="bar-fill" style="width: 97%"></div></div>
+                  </td>
+                  <td class="metric-cell">
+                    ~0.58
+                    <div class="bar-track"><div class="bar-fill" style="width: 94%"></div></div>
+                  </td>
+                </tr>
+                <tr class="is-best">
+                  <td>
+                    <span class="model-name">FashionCLIP 2.0</span>
+                    <span class="model-sub">LAION-CLIP + Farfetch fine-tuning</span>
+                  </td>
+                  <td class="metric-cell">
+                    <strong>~0.83</strong>
+                    <div class="bar-track"><div class="bar-fill" style="width: 100%"></div></div>
+                  </td>
+                  <td class="metric-cell">
+                    <strong>~0.73</strong>
+                    <div class="bar-track"><div class="bar-fill" style="width: 100%"></div></div>
+                  </td>
+                  <td class="metric-cell">
+                    <strong>~0.62</strong>
+                    <div class="bar-track"><div class="bar-fill" style="width: 100%"></div></div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">
+            Metric: Weighted Macro F1 on out-of-domain zero-shot classification benchmarks (Chia et al., 2022 &amp; FashionCLIP 2.0 release).
+          </p>
         </div>
       </div>
     </section>
@@ -642,7 +1425,7 @@
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <span>&copy; fashionball.com</span>
+      <span>&copy; fashionball.com · Curated by agents</span>
       <a class="footer-link" href="mailto:hello@fashionball.com">hello@fashionball.com</a>
     </div>
   </footer>
@@ -671,6 +1454,22 @@
         syncThemeUI();
       });
 
+      // Benchmark Tabs
+      var tabs = document.querySelectorAll('.bench-tab');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          tabs.forEach(function (t) {
+            var active = t === tab;
+            t.setAttribute('aria-selected', String(active));
+            var panel = document.getElementById(t.getAttribute('aria-controls'));
+            if (panel) {
+              panel.hidden = !active;
+            }
+          });
+        });
+      });
+
+      // Interactive Orb
       var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       var sphere = document.getElementById('orb-sphere');
 
