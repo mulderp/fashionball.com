@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FASHIONBALL — Fashion × Machine Learning Papers</title>
-  <meta name="description" content="FashionCLIP intro, key fashion vision-language papers, summaries, and benchmark results — curated by agents.">
+  <meta name="description" content="FashionCLIP intro, vision-language papers, weak supervision & attribute mining summaries, and benchmark results — curated by agents.">
   <meta name="theme-color" content="#F6F3EE" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0C0C0E" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://fashionball.com/">
@@ -14,12 +14,12 @@
   <meta property="og:url" content="https://fashionball.com/">
   <meta property="og:site_name" content="FASHIONBALL">
   <meta property="og:title" content="FASHIONBALL — Fashion × Machine Learning Papers">
-  <meta property="og:description" content="FashionCLIP intro, key fashion vision-language papers, summaries, and benchmark results — curated by agents.">
+  <meta property="og:description" content="FashionCLIP intro, vision-language papers, weak supervision & attribute mining summaries, and benchmark results — curated by agents.">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="FASHIONBALL — Fashion × Machine Learning Papers">
-  <meta name="twitter:description" content="FashionCLIP intro, key fashion vision-language papers, summaries, and benchmark results — curated by agents.">
+  <meta name="twitter:description" content="FashionCLIP intro, vision-language papers, weak supervision & attribute mining summaries, and benchmark results — curated by agents.">
 
   <!-- Structured Data -->
   <script type="application/ld+json">
@@ -28,7 +28,7 @@
       "@type": "WebSite",
       "name": "FASHIONBALL",
       "url": "https://fashionball.com/",
-      "description": "FashionCLIP intro, key fashion vision-language papers, summaries, and benchmark results — curated by agents."
+      "description": "FashionCLIP intro, vision-language papers, weak supervision & attribute mining summaries, and benchmark results — curated by agents."
     }
   </script>
 
@@ -894,6 +894,7 @@
       <nav class="site-nav" aria-label="Sections">
         <a href="#fashionclip">FashionCLIP</a>
         <a href="#papers">Papers</a>
+        <a href="#weak-supervision">Weak Supervision</a>
         <a href="#benchmarks">Benchmarks</a>
       </nav>
 
@@ -918,7 +919,7 @@
           <p class="eyebrow">Fashion × Machine Learning</p>
           <h1 class="hero-title" id="hero-title">FASHIONBALL</h1>
           <p class="hero-tagline">
-            Research notes on FashionCLIP and multimodal fashion models — key papers, summaries, and benchmark results.
+            Research notes on FashionCLIP, multimodal fashion models, and weak supervision for attribute mining — key papers, summaries, and benchmark results.
           </p>
           <div class="hero-meta">
             <span class="status-badge">
@@ -1100,7 +1101,7 @@
             </div>
           </article>
 
-          <article class="paper-card">
+          <article class="paper-card" id="paper-fashionsap">
             <div>
               <div class="paper-top">
                 <span class="paper-index">05</span>
@@ -1166,11 +1167,91 @@
       </div>
     </section>
 
-    <!-- 03: Benchmarks -->
+    <!-- 03: Weak Supervision & Attribute Mining -->
+    <section class="band" id="weak-supervision" aria-labelledby="weak-sup-heading">
+      <div class="wrap">
+        <div class="band-header">
+          <p class="band-label">03 · Weak Supervision</p>
+          <span class="band-count">03 Core Papers</span>
+        </div>
+
+        <h2 class="section-title" id="weak-sup-heading">Weak Supervision &amp; Attribute Mining for Fashion</h2>
+        <p class="section-lead">
+          How to turn noisy e-commerce catalog metadata, heuristics, and seed labels into structured product attributes and visual representations without exhaustive manual annotation. For a modern multimodal vision-language alternative that models fine-grained attributes via prompting, see <a class="inline-link" href="#paper-fashionsap">FashionSAP (#05)</a> above.
+        </p>
+
+        <div class="papers-grid">
+          <article class="paper-card">
+            <div>
+              <div class="paper-top">
+                <span class="paper-index">08</span>
+                <span class="venue-pill">arXiv Survey · 2022</span>
+              </div>
+              <h3 class="paper-title">A Survey on Programmatic Weak Supervision</h3>
+              <p class="paper-authors">Jieyu Zhang, Cheng-Yu Hsieh, Yue Yu, Chao Zhang &amp; Alexander Ratner · UW, Georgia Tech &amp; Snorkel AI</p>
+              <p class="paper-desc">
+                Provides the methodological foundation for <strong>Programmatic Weak Supervision (PWS)</strong>: encoding heuristics, knowledge bases, third-party tools, and pre-trained models as labeling functions (LFs). Reviews how probabilistic label models (Data Programming, MeTaL, FlyingSquid) resolve overlapping, conflicting, and correlated LFs before training noise-aware end models — alongside one-stage neural joint models (Denoise, WeaSEL, ASTRA) and automated or interactive LF generation.
+              </p>
+            </div>
+            <div class="paper-footer">
+              <div class="paper-result">
+                <span>Key Takeaway</span>
+                Maps 20+ PWS methods across classification and sequence tagging, highlighting why modeling LF dependency structure and pairing PWS with transfer learning, active learning, and self-training breaks the manual labeling bottleneck.
+              </div>
+              <a class="paper-link" href="https://arxiv.org/abs/2202.05433" target="_blank" rel="noopener">arXiv:2202.05433 →</a>
+            </div>
+          </article>
+
+          <article class="paper-card">
+            <div>
+              <div class="paper-top">
+                <span class="paper-index">09</span>
+                <span class="venue-pill">WWW 2022</span>
+              </div>
+              <h3 class="paper-title">OA-Mine: Open-World Attribute Mining for E-Commerce Products</h3>
+              <p class="paper-authors">Xinyang Zhang, Chenwei Zhang, Xian Li, Xin Luna Dong, Jingbo Shang, Christos Faloutsos &amp; Jiawei Han · UIUC, Amazon, Meta, UCSD &amp; CMU</p>
+              <p class="paper-desc">
+                Extracts both <strong>new attribute types and new attribute values</strong> from messy e-commerce product titles using only a handful of seed values (up to 5 per known attribute). Probes an in-domain BERT model for recall-focused phrase segmentation, then applies multitask attribute-aware fine-tuning (binary meta-classification, contrastive triplet loss exploiting title value exclusiveness, and product-type-aware classification) with DBSCAN + classifier self-ensemble inference and iterative refinement.
+              </p>
+            </div>
+            <div class="paper-footer">
+              <div class="paper-result">
+                <span>Key Result</span>
+                Evaluated on 750K+ Amazon products (100 product types): reaches <strong>0.712 ARI / 0.650 Jaccard / 0.781 NMI</strong> on the gold test set (vs. 0.411 ARI for SU-OpenTag), <strong>0.599 ARI</strong> on 20% unseen attributes, and <strong>0.658 ARI</strong> on zero-supervision product types.
+              </div>
+              <a class="paper-link" href="https://arxiv.org/abs/2204.13874" target="_blank" rel="noopener">arXiv:2204.13874 →</a>
+            </div>
+          </article>
+
+          <article class="paper-card">
+            <div>
+              <div class="paper-top">
+                <span class="paper-index">10</span>
+                <span class="venue-pill">ICCVW 2017</span>
+              </div>
+              <h3 class="paper-title">Leveraging Weakly Annotated Data for Fashion Image Retrieval &amp; Label Prediction</h3>
+              <p class="paper-authors">Charles Corbière, Hedi Ben-Younes, Alexandre Ramé &amp; Charles Ollion · Heuritech &amp; UPMC-LIP6</p>
+              <p class="paper-desc">
+                Demonstrates how noisy e-commerce catalog metadata can train strong fashion visual encoders at <strong>zero manual labeling cost</strong>. Fine-tunes a ResNet-50 backbone on ~1.3M crawled product images paired with multilingual bag-of-words descriptions (English, French, Italian; 30K vocabulary), using uniform word sampling and negative sampling to counter severe label imbalance and non-visual noise words.
+              </p>
+            </div>
+            <div class="paper-footer">
+              <div class="paper-result">
+                <span>Key Result</span>
+                Without training on DeepFashion's training split, achieves <strong>78.1% Top-20</strong> In-Shop retrieval accuracy (beating supervised FashionNet at 76.4% and ImageNet at 48.0%), <strong>92.80% Top-5</strong> category accuracy, and strong texture (<strong>63.20%</strong>) and shape (<strong>59.50%</strong>) Top-5 attribute recall.
+              </div>
+              <a class="paper-link" href="https://arxiv.org/abs/1709.09426" target="_blank" rel="noopener">arXiv:1709.09426 →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04: Benchmarks -->
     <section class="band" id="benchmarks" aria-labelledby="benchmarks-heading">
       <div class="wrap">
         <div class="band-header">
-          <p class="band-label">03 · Benchmarks</p>
+          <p class="band-label">04 · Benchmarks</p>
           <span class="band-count">Reported Results</span>
         </div>
 
